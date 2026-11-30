@@ -1,12 +1,16 @@
 # 忽略所有文件
 *
 
-# 但保留网站核心文件
+# 但保留网站核心文件（Vue 3 版本）
 !index.html
 !styles.css
-!app.js
-!content.js
-!README.md
+!main.js
+!App.js
+!animations.js
+!data/
+!data/**
+!components/
+!components/**
 !.gitignore
 !.nojekyll
 

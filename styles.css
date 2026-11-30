@@ -1,12 +1,12 @@
-/* ==================== 基础样式 ==================== */
+/* ==================== 密码学课程 Vue 3 样式 ==================== */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
     font-family: 'Noto Sans SC', 'Segoe UI', sans-serif;
     background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-    color: #e0e0e0; min-height: 100vh; overflow-x: hidden; position: relative;
+    color: #e0e0e0; min-height: 100vh; overflow-x: hidden;
 }
-#bgCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.3; }
+#app { min-height: 100vh; }
 
 /* ==================== 顶部导航 ==================== */
 .header {
@@ -14,7 +14,7 @@ body {
     display: flex; align-items: center; justify-content: space-between;
     padding: 10px 24px;
     background: rgba(15, 12, 41, 0.92); backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(100, 100, 255, 0.2); transition: all 0.3s;
+    border-bottom: 1px solid rgba(100, 100, 255, 0.2);
 }
 .logo { display: flex; align-items: center; gap: 12px; }
 .logo-icon { font-size: 30px; animation: bounce 2s infinite; }
@@ -39,14 +39,11 @@ body {
 
 /* ==================== 进度条 ==================== */
 .progress-bar { position: fixed; top: 68px; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.1); z-index: 999; }
-.progress-fill { height: 100%; background: linear-gradient(90deg, #00d4ff, #7b2ff7, #f107a3); width: 0%; transition: width 0.5s ease; box-shadow: 0 0 10px rgba(123,47,247,0.6); }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #00d4ff, #7b2ff7, #f107a3); transition: width 0.5s ease; box-shadow: 0 0 10px rgba(123,47,247,0.6); }
 .progress-text { position: absolute; right: 20px; top: -28px; font-size: 12px; color: #888; }
 
 /* ==================== 主内容区 ==================== */
 .main-content { margin-top: 96px; padding: 0 24px 60px; max-width: 1200px; margin-left: auto; margin-right: auto; }
-.chapter { display: none; animation: fadeInUp 0.8s ease; }
-.chapter.active { display: block; }
-@keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
 
 /* ==================== 首页英雄区 ==================== */
 .hero-section { display: flex; align-items: center; justify-content: space-between; min-height: calc(100vh - 120px); gap: 40px; }
@@ -62,10 +59,7 @@ body {
 .gradient-text { background: linear-gradient(90deg, #00d4ff, #7b2ff7, #f107a3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .hero-desc { font-size: 17px; color: #aaa; margin-bottom: 28px; line-height: 1.8; }
 .hero-stats { display: flex; gap: 18px; margin-bottom: 28px; }
-.stat-card {
-    padding: 18px 26px; background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; text-align: center; transition: all 0.3s;
-}
+.stat-card { padding: 18px 26px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; text-align: center; transition: all 0.3s; }
 .stat-card:hover { transform: translateY(-5px); border-color: rgba(123,47,247,0.5); box-shadow: 0 10px 30px rgba(123,47,247,0.2); }
 .stat-number { font-size: 32px; font-weight: bold; background: linear-gradient(90deg, #00d4ff, #7b2ff7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .stat-label { font-size: 12px; color: #888; margin-top: 5px; }
@@ -80,16 +74,30 @@ body {
 @keyframes rainFall { 0%{transform:translateY(-100%)} 100%{transform:translateY(100vh)} }
 .rain-column span { padding: 5px 0; opacity: 0.7; }
 
-/* ==================== 项目章节头部 ==================== */
+/* ==================== 首页项目卡片 ==================== */
+.project-cards-wrap { margin-top: 40px; padding: 20px 0 10px; }
+.project-cards-title { font-size: 26px; text-align: center; margin-bottom: 8px; color: #fff; }
+.project-cards-subtitle { text-align: center; color: #888; font-size: 14px; margin-bottom: 28px; }
+.project-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.project-card {
+    display: block; padding: 26px 22px; text-decoration: none; color: #e0e0e0;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; transition: all 0.3s; cursor: pointer; position: relative; overflow: hidden;
+}
+.project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #00d4ff, #7b2ff7, #f107a3); opacity: 0; transition: opacity 0.3s; }
+.project-card:hover { transform: translateY(-6px); border-color: rgba(123,47,247,0.5); background: rgba(123,47,247,0.08); box-shadow: 0 12px 30px rgba(123,47,247,0.25); }
+.project-card:hover::before { opacity: 1; }
+.pc-icon { font-size: 40px; margin-bottom: 14px; }
+.pc-num { display: inline-block; padding: 3px 12px; background: rgba(123,47,247,0.25); border: 1px solid rgba(123,47,247,0.5); border-radius: 12px; font-size: 12px; color: #b9a5f5; margin-bottom: 10px; }
+.pc-name { font-size: 18px; font-weight: bold; color: #fff; margin-bottom: 8px; }
+.pc-desc { font-size: 13px; color: #999; line-height: 1.6; }
+
+/* ==================== 项目页面头部 ==================== */
+.project-page { animation: fadeInUp 0.8s ease; }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
 .project-header { text-align: center; margin-bottom: 35px; padding-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-.project-num {
-    display: inline-block; padding: 5px 16px; background: rgba(123,47,247,0.2);
-    border: 1px solid rgba(123,47,247,0.5); border-radius: 16px; font-size: 13px; color: #7b2ff7; margin-bottom: 14px;
-}
-.project-header h2 {
-    font-size: 30px; margin-bottom: 10px;
-    background: linear-gradient(90deg, #fff, #aaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-}
+.project-num { display: inline-block; padding: 5px 16px; background: rgba(123,47,247,0.2); border: 1px solid rgba(123,47,247,0.5); border-radius: 16px; font-size: 13px; color: #7b2ff7; margin-bottom: 14px; }
+.project-header h2 { font-size: 30px; margin-bottom: 10px; background: linear-gradient(90deg, #fff, #aaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .project-subtitle { font-size: 15px; color: #888; }
 
 /* ==================== 卡片通用 ==================== */
@@ -100,7 +108,6 @@ body {
 .info-card:hover, .demo-card:hover { border-color: rgba(123,47,247,0.3); background: rgba(255,255,255,0.05); }
 .info-card h3, .demo-card h3 { font-size: 18px; margin-bottom: 14px; color: #fff; }
 .info-card p, .demo-card p { color: #bbb; line-height: 1.8; margin-bottom: 10px; }
-.content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-bottom: 26px; }
 
 /* ==================== 教学目标 ==================== */
 .goals-list { list-style: none; }
@@ -109,10 +116,7 @@ body {
 
 /* ==================== 知识点卡片 ==================== */
 .knowledge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-.knowledge-item {
-    background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 14px; padding: 20px; transition: all 0.3s;
-}
+.knowledge-item { background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px; transition: all 0.3s; }
 .knowledge-item:hover { transform: translateY(-4px); border-color: rgba(0,212,255,0.4); box-shadow: 0 8px 24px rgba(0,212,255,0.12); }
 .knowledge-item h4 { font-size: 15px; color: #00d4ff; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
 .knowledge-item p { font-size: 13.5px; color: #aab; line-height: 1.75; }
@@ -127,6 +131,13 @@ body {
 .btn-demo { padding: 11px 24px; background: linear-gradient(90deg, #00d4ff, #7b2ff7); color: #fff; border: none; border-radius: 24px; cursor: pointer; font-size: 14px; transition: all 0.3s; }
 .btn-demo:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(0,212,255,0.4); }
 .btn-demo.secondary { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+.btn-demo:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ==================== 动画画布 ==================== */
+.anim-show { margin-top: 14px; }
+.anim-canvas-wrap { display: flex; justify-content: center; align-items: center; padding: 20px; background: rgba(0,0,0,0.28); border-radius: 14px; margin-top: 14px; }
+.anim-canvas-wrap canvas { border-radius: 12px; box-shadow: 0 0 24px rgba(123,47,247,0.25); }
+.anim-desc { text-align: center; color: #888; font-size: 13px; margin-top: 14px; }
 
 /* ==================== 编码器/输入 ==================== */
 .encoder { background: rgba(0,0,0,0.28); border-radius: 14px; padding: 22px; margin-top: 14px; }
@@ -139,67 +150,27 @@ body {
 .encoder-group input:focus { border-color: #7b2ff7; box-shadow: 0 0 15px rgba(123,47,247,0.3); }
 .output-box { padding: 14px 18px; background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3); border-radius: 9px; font-size: 16px; font-family: 'Orbitron', monospace; letter-spacing: 1.5px; min-height: 46px; display: flex; align-items: center; word-break: break-all; }
 
-/* ==================== 通用动画画布 ==================== */
-.anim-canvas-wrap { display: flex; justify-content: center; align-items: center; padding: 20px; background: rgba(0,0,0,0.28); border-radius: 14px; margin-top: 14px; }
-.anim-canvas-wrap canvas { border-radius: 12px; box-shadow: 0 0 24px rgba(123,47,247,0.25); }
-
 /* ==================== 习题练习 ==================== */
 .exercise-grid { display: grid; gap: 16px; }
-.exercise-card {
-    background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 14px; padding: 20px; transition: all 0.3s;
-}
+.exercise-card { background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; transition: all 0.3s; }
 .exercise-card.solved { border-color: rgba(76,217,100,0.5); background: rgba(76,217,100,0.06); }
 .exercise-card .q-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
-.q-type-badge { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: bold; white-space: nowrap; flex-shrink: 0; }
+.q-type-badge { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: bold; white-space: nowrap; }
 .q-type-select { background: rgba(0,212,255,0.2); color: #00d4ff; }
 .q-type-fill { background: rgba(255,193,7,0.2); color: #ffc107; }
 .q-type-calc { background: rgba(241,7,163,0.2); color: #f107a3; }
 .exercise-card .q-text { font-size: 14.5px; color: #eee; line-height: 1.7; }
 .q-options { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
-.q-option {
-    padding: 11px 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 10px; cursor: pointer; transition: all 0.2s; font-size: 14px; color: #ccc;
-}
+.q-option { padding: 11px 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; cursor: pointer; transition: all 0.2s; font-size: 14px; color: #ccc; }
 .q-option:hover { background: rgba(123,47,247,0.12); border-color: rgba(123,47,247,0.4); }
 .q-option.correct { background: rgba(76,217,100,0.18); border-color: #4cd964; color: #4cd964; }
 .q-option.wrong { background: rgba(241,7,163,0.15); border-color: #f107a3; color: #f107a3; }
 .q-input { width: 100%; padding: 11px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 9px; color: #fff; font-size: 15px; outline: none; font-family: inherit; }
 .q-input:focus { border-color: #7b2ff7; }
-.q-feedback { margin-top: 14px; padding: 13px 16px; border-radius: 10px; font-size: 13.5px; line-height: 1.7; display: none; }
-.q-feedback.show { display: block; animation: fadeInUp 0.4s ease; }
+.q-feedback { margin-top: 14px; padding: 13px 16px; border-radius: 10px; font-size: 13.5px; line-height: 1.7; }
 .q-feedback.ok { background: rgba(76,217,100,0.1); border: 1px solid rgba(76,217,100,0.4); color: #b6e8c4; }
 .q-feedback.bad { background: rgba(241,7,163,0.1); border: 1px solid rgba(241,7,163,0.4); color: #f3c8dc; }
 .q-answer-line { font-weight: bold; color: #00d4ff; }
-
-/* ==================== 首页项目卡片 ==================== */
-.project-cards-wrap { margin-top: 40px; padding: 20px 0 10px; }
-.project-cards-title { font-size: 26px; text-align: center; margin-bottom: 8px; color: #fff; }
-.project-cards-subtitle { text-align: center; color: #888; font-size: 14px; margin-bottom: 28px; }
-.project-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-.project-card {
-    display: block; padding: 26px 22px; text-decoration: none; color: #e0e0e0;
-    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 16px; transition: all 0.3s; cursor: pointer; position: relative; overflow: hidden;
-}
-.project-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, #00d4ff, #7b2ff7, #f107a3);
-    opacity: 0; transition: opacity 0.3s;
-}
-.project-card:hover {
-    transform: translateY(-6px); border-color: rgba(123,47,247,0.5);
-    background: rgba(123,47,247,0.08); box-shadow: 0 12px 30px rgba(123,47,247,0.25);
-}
-.project-card:hover::before { opacity: 1; }
-.pc-icon { font-size: 40px; margin-bottom: 14px; }
-.pc-num {
-    display: inline-block; padding: 3px 12px; background: rgba(123,47,247,0.25);
-    border: 1px solid rgba(123,47,247,0.5); border-radius: 12px; font-size: 12px;
-    color: #b9a5f5; margin-bottom: 10px;
-}
-.pc-name { font-size: 18px; font-weight: bold; color: #fff; margin-bottom: 8px; }
-.pc-desc { font-size: 13px; color: #999; line-height: 1.6; }
 
 /* ==================== 底部 ==================== */
 .footer { text-align: center; padding: 28px; color: #666; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; font-size: 13px; }
@@ -217,9 +188,3 @@ body {
     .project-header h2 { font-size: 23px; }
     .knowledge-grid { grid-template-columns: 1fr; }
 }
-
-/* ==================== 动画类 ==================== */
-.highlight { animation: highlightPulse 0.5s ease; }
-@keyframes highlightPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15);color:#00d4ff} }
-.shake { animation: shake 0.5s ease; }
-@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
