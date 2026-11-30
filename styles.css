@@ -188,3 +188,43 @@ body {
     .project-header h2 { font-size: 23px; }
     .knowledge-grid { grid-template-columns: 1fr; }
 }
+
+/* ==================== 首页滚动提示 ==================== */
+.hero-hint { font-size: 15px; color: #00d4ff; margin-top: 8px; animation: hintBounce 1.8s ease-in-out infinite; }
+@keyframes hintBounce { 0%,100%{transform:translateY(0);opacity:0.8} 50%{transform:translateY(6px);opacity:1} }
+
+/* ==================== 项目页顶部返回条 ==================== */
+.project-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+}
+.btn-back {
+    padding: 9px 20px; border-radius: 22px; cursor: pointer; font-size: 14px;
+    color: #fff; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(0,212,255,0.5); transition: all 0.25s;
+    font-family: inherit;
+}
+.btn-back:hover { background: rgba(0,212,255,0.2); transform: translateX(-3px); box-shadow: 0 4px 18px rgba(0,212,255,0.25); }
+.project-progress { font-size: 13px; color: #888; }
+
+/* ==================== 项目页底部返回按钮 ==================== */
+.project-bottom-nav { text-align: center; margin: 10px 0 30px; }
+.btn-back-bottom {
+    padding: 14px 40px; border-radius: 28px; cursor: pointer; font-size: 15px; font-weight: bold;
+    color: #fff; background: linear-gradient(90deg, #7b2ff7, #f107a3);
+    border: none; transition: all 0.25s; font-family: inherit;
+    box-shadow: 0 5px 20px rgba(123,47,247,0.4);
+}
+.btn-back-bottom:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(123,47,247,0.6); }
+
+/* ==================== 页面切换过渡（流畅淡入淡出） ==================== */
+.page-enter-active, .page-leave-active { transition: opacity 0.22s ease, transform 0.22s ease; }
+.page-enter-from { opacity: 0; transform: translateY(14px); }
+.page-leave-to { opacity: 0; transform: translateY(-10px); }
+
+/* 移动端顶栏适配 */
+@media (max-width: 900px) {
+    .project-topbar { position: sticky; top: 74px; z-index: 50; background: rgba(15,12,41,0.9); padding: 8px; border-radius: 12px; backdrop-filter: blur(10px); }
+    .btn-back { padding: 8px 16px; font-size: 13px; }
+    .hero-title { font-size: 26px; }
+}

@@ -2,6 +2,7 @@
 import { COURSE_DATA } from './data/course-data.js';
 import HomeView from './components/Home.js';
 import ProjectView from './components/ProjectView.js';
+import { stopAllAnims } from './animations.js';
 
 export default {
   name: 'App',
@@ -22,8 +23,20 @@ export default {
   },
   methods: {
     navigate(idx) {
+      // 1) 先清理上一个页面残留的动画定时器（避免堆积卡顿）
+      try { stopAllAnims(); } catch (e) {}
+      // 2) 切换页面
       this.current = idx;
-      this.$nextTick(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      // 3) 同步回写 hash，方便刷新/分享仍停留在当前页
+      const hash = idx === 0 ? '#home' : '#p' + idx;
+      if (window.location.hash !== hash) {
+        history.replaceState(null, '', hash);
+      }
+      // 4) 立即回到顶部（instant），避免"平滑滚动"和新页面渲染打架造成卡顿
+      window.scrollTo(0, 0);
+      // 5) 移动端点击后自动收起菜单
+      const nav = document.getElementById('mainNav');
+      if (nav && nav.classList.contains('show')) nav.classList.remove('show');
     },
     onNav(e) {
       e.preventDefault();
@@ -75,8 +88,10 @@ export default {
       </div>
 
       <main class="main-content">
-        <HomeView v-if="current === 0" :projects="projects" @navigate="navigate" key="home" />
-        <ProjectView v-else :project="currentProject" :key="currentProject.id" />
+        <Transition name="page" mode="out-in">
+          <HomeView v-if="current === 0" :projects="projects" @navigate="navigate" key="home" />
+          <ProjectView v-else :project="currentProject" :key="currentProject.id" @back="navigate(0)" />
+        </Transition>
       </main>
 
       <footer class="footer">

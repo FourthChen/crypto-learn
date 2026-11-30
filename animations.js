@@ -2,6 +2,18 @@
 /* 每个动画函数独立封装，接收 canvas 元素，互不影响 */
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+/* ---------- 全局动画定时器管理（切换页面时统一清理，防止堆积卡顿） ---------- */
+const _timers = new Set();
+const _nativeSetInterval = setInterval.bind(window);
+const _nativeSetTimeout = setTimeout.bind(window);
+function _si(fn, ms, ...a) { const id = _nativeSetInterval(fn, ms, ...a); _timers.add(id); return id; }
+function _st(fn, ms, ...a) { const id = _nativeSetTimeout(fn, ms, ...a); _timers.add(id); return id; }
+export function stopAllAnims() {
+  _timers.forEach(id => { clearInterval(id); clearTimeout(id); });
+  _timers.clear();
+}
+/* -------------------------------------------------------------------------- */
+
 
 /* ---------- 项目1 古典密码 ---------- */
 export function animCaesar(cv) {
@@ -23,7 +35,7 @@ export function animCaesar(cv) {
     ctx.fillText('偏移量 = '+shift, cx, cv.height-15);
   }
   let s=0; draw(0);
-  const t=setInterval(()=>{ s=(s+1)%26; draw(s); if(s===0) clearInterval(t); }, 120);
+  const t=_si(()=>{ s=(s+1)%26; draw(s); if(s===0) clearInterval(t); }, 120);
 }
 
 export function animRail(cv) {
@@ -62,7 +74,7 @@ export function animCheckerboard(cv) {
     ctx.textAlign='left';
   }
   let i=0; draw(-1);
-  const t=setInterval(()=>{ i=(i+1)%25; draw(i); if(i===24) clearInterval(t); }, 150);
+  const t=_si(()=>{ i=(i+1)%25; draw(i); if(i===24) clearInterval(t); }, 150);
 }
 
 export function animFrequency(cv) {
@@ -102,7 +114,7 @@ export function animXor(cv) {
     } else { ctx.fillStyle='#4cd964'; ctx.font=`bold ${Math.floor(cv.height*0.06)}px Arial`;
       ctx.fillText('✅ 结果: '+res.join(''), 10, 100); }
   }
-  draw(); const t=setInterval(()=>{ step++; draw(); if(step>8) clearInterval(t); }, 350);
+  draw(); const t=_si(()=>{ step++; draw(); if(step>8) clearInterval(t); }, 350);
 }
 
 export function animLfsr(cv) {
@@ -123,7 +135,7 @@ export function animLfsr(cv) {
     ctx.fillStyle='#888'; ctx.font=`${Math.floor(cv.height*0.05)}px Arial`;
     ctx.fillText('周期: '+out.length, 10, cv.height*0.85);
   }
-  draw(); const t=setInterval(()=>{ if(out.length>=15){clearInterval(t);return;}
+  draw(); const t=_si(()=>{ if(out.length>=15){clearInterval(t);return;}
     out.push(state[3]); state=[state[1],state[2],state[3],state[0]^state[1]]; draw(); }, 400);
 }
 
@@ -147,7 +159,7 @@ export function animStream(cv) {
     else { ctx.fillStyle='#4cd964'; ctx.font=`bold ${Math.floor(cv.height*0.06)}px Arial`;
       ctx.fillText('✅ 加密完成，同一密钥流可还原', 10, 100); }
   }
-  draw(); const t=setInterval(()=>{ i++; draw(); if(i>8) clearInterval(t); }, 350);
+  draw(); const t=_si(()=>{ i++; draw(); if(i>8) clearInterval(t); }, 350);
 }
 
 export function animXorReverse(cv) {
@@ -164,7 +176,7 @@ export function animXorReverse(cv) {
       ctx.fillStyle='#4cd964'; ctx.font=`bold ${Math.floor(cv.height*0.09)}px monospace`; ctx.fillText('C⊕K = P = '+P, 15, 155);
       ctx.fillStyle='#888'; ctx.font=`${Math.floor(cv.height*0.05)}px Arial`; ctx.fillText('（解密，同一密钥流）', 15, 185); }
   }
-  draw(); setTimeout(()=>{ phase=1; draw(); }, 1500);
+  draw(); _st(()=>{ phase=1; draw(); }, 1500);
 }
 
 /* ---------- 项目3 分组密码 ---------- */
@@ -185,7 +197,7 @@ export function animBlock(cv) {
     ctx.fillText(phase===0?'分组密码：等长切分 → 逐块加密':'输出等长密文块，完成映射', 10, cv.height*0.7);
     ctx.fillStyle='#fff'; ctx.fillText('分组大小与密钥长度是两个核心参数', 10, cv.height*0.85);
   }
-  draw(); setTimeout(()=>{ phase=1; draw(); }, 1600);
+  draw(); _st(()=>{ phase=1; draw(); }, 1600);
 }
 
 export function animFeistel(cv) {
@@ -205,7 +217,7 @@ export function animFeistel(cv) {
     else { ctx.fillStyle='#4cd964'; ctx.fillText('✅ 16轮完成，输出密文', 10, cv.height*0.75); }
     ctx.fillStyle='#888'; ctx.fillText('解密仅子密钥顺序相反: k16→k1', 10, cv.height*0.9);
   }
-  draw(); const t=setInterval(()=>{ round++; draw(); if(round>16) clearInterval(t); }, 350);
+  draw(); const t=_si(()=>{ round++; draw(); if(round>16) clearInterval(t); }, 350);
 }
 
 export function animAesMatrix(cv) {
@@ -227,7 +239,7 @@ export function animAesMatrix(cv) {
     ctx.fillStyle='#888'; ctx.font=`${Math.floor(cv.height*0.05)}px Arial`;
     ctx.fillText('💡 '+tips[Math.min(step,5)], 15, cv.height*0.92);
   }
-  draw(); const t=setInterval(()=>{ step++; draw(); if(step>6) clearInterval(t); }, 900);
+  draw(); const t=_si(()=>{ step++; draw(); if(step>6) clearInterval(t); }, 900);
 }
 
 export function animModes(cv) {
@@ -289,7 +301,7 @@ export function animPubkey(cv) {
     ctx.fillStyle='#888'; ctx.font=`${Math.floor(cv.height*0.04)}px Arial`;
     ctx.fillText('密文被拦截也无法解密', cv.width*0.3, cv.height-12);
   }
-  draw(); setTimeout(()=>{ phase=1; draw(); }, 1600); setTimeout(()=>{ phase=2; draw(); }, 3200);
+  draw(); _st(()=>{ phase=1; draw(); }, 1600); _st(()=>{ phase=2; draw(); }, 3200);
 }
 
 export function animRsaKey(cv) {
@@ -306,7 +318,7 @@ export function animRsaKey(cv) {
     ctx.fillStyle='#00d4ff'; ctx.font=`bold ${Math.floor(cv.height*0.06)}px Arial`;
     ctx.fillText('公钥{E,N}    私钥{D,N}', 10, cv.height*0.9);
   }
-  draw(); const t=setInterval(()=>{ step++; draw(); if(step>4) clearInterval(t); }, 1000);
+  draw(); const t=_si(()=>{ step++; draw(); if(step>4) clearInterval(t); }, 1000);
 }
 
 export function animEcc(cv) {
@@ -331,7 +343,7 @@ export function animEcc(cv) {
     const tips=['过A、B画直线，交点关于x轴翻转=A+B','过A作切线，交点翻转=2A','从基点G反复倍乘生成K=kG','ECDLP:已知G和K，求k极困难'];
     ctx.fillText(tips[Math.min(step,3)], 10, cv.height-12);
   }
-  draw(); const t=setInterval(()=>{ step++; draw(); if(step>4) clearInterval(t); }, 1300);
+  draw(); const t=_si(()=>{ step++; draw(); if(step>4) clearInterval(t); }, 1300);
 }
 
 /* ---------- 项目5 哈希函数 ---------- */
@@ -352,7 +364,7 @@ export function animHashmap(cv) {
     ctx.fillText('把无限多转化为固定的处理过程', 10, cv.height*0.6);
     ctx.fillStyle='#888'; ctx.fillText('不可逆：无法从哈希值反推原文', 10, cv.height*0.7);
   }
-  draw(); const t=setInterval(()=>{ phase++; draw(); if(phase>8) clearInterval(t); }, 300);
+  draw(); const t=_si(()=>{ phase++; draw(); if(phase>8) clearInterval(t); }, 300);
 }
 
 export function animAvalanche(cv) {
@@ -387,7 +399,7 @@ export function animMd5Pad(cv) {
     ctx.fillStyle='#888'; ctx.font=`${Math.floor(cv.height*0.045)}px Arial`;
     ctx.fillText('小端序附加原始比特长度(2×8=16=0x10)', 10, cv.height-12);
   }
-  draw(); const t=setInterval(()=>{ step++; draw(); if(step>5) clearInterval(t); }, 900);
+  draw(); const t=_si(()=>{ step++; draw(); if(step>5) clearInterval(t); }, 900);
 }
 
 export function animBlockchain(cv) {
@@ -407,7 +419,7 @@ export function animBlockchain(cv) {
     ctx.fillStyle=phase===0?'#fff':'#f107a3'; ctx.font=`bold ${Math.floor(cv.height*0.05)}px Arial`;
     ctx.fillText(phase===0?'数据链：每区块含前块哈希，防篡改':'⚠️区块2被篡改→哈希剧变→后续连锁失效', 10, cv.height-15);
   }
-  draw(); setTimeout(()=>{ phase=1; draw(); }, 1800);
+  draw(); _st(()=>{ phase=1; draw(); }, 1800);
 }
 
 /* ---------- 项目6 消息认证码 ---------- */
@@ -445,7 +457,7 @@ export function animMacFlow(cv) {
     ctx.fillStyle='#fff'; ctx.font=`${Math.floor(cv.height*0.045)}px Arial`;
     ctx.fillText(phase<2?'①发送方用密钥生成Tag':(phase===2?'②接收方重算并比对':'③一致→认证成功'), 10, cv.height*0.75);
   }
-  draw(); const t=setInterval(()=>{ phase++; draw(); if(phase>3) clearInterval(t); }, 1100);
+  draw(); const t=_si(()=>{ phase++; draw(); if(phase>3) clearInterval(t); }, 1100);
 }
 
 export function animHmac(cv) {
@@ -465,7 +477,7 @@ export function animHmac(cv) {
     if(phase===1){ ctx.fillStyle='rgba(0,212,255,0.2)'; ctx.fillRect(5,62,cv.width-10,48); }
     if(phase===2){ ctx.fillStyle='rgba(241,7,163,0.2)'; ctx.fillRect(5,112,cv.width-10,48); }
   }
-  draw(); const t=setInterval(()=>{ phase=(phase+1)%3; draw(); }, 1200);
+  draw(); const t=_si(()=>{ phase=(phase+1)%3; draw(); }, 1200);
 }
 
 export function animReplay(cv) {
@@ -486,7 +498,7 @@ export function animReplay(cv) {
     ctx.fillText('三类防御：序列号同步、时间戳校验、一次性随机数Nonce', 10, cv.height*0.7);
     ctx.lineWidth=1;
   }
-  draw(); setTimeout(()=>{ phase=1; draw(); }, 1800);
+  draw(); _st(()=>{ phase=1; draw(); }, 1800);
 }
 
 /* ---------- 项目7 数字签名 ---------- */
@@ -508,7 +520,7 @@ export function animSign(cv) {
     ctx.fillStyle='#888'; ctx.font=`${Math.floor(cv.height*0.035)}px Arial`;
     ctx.fillText('不一致则亮红灯：消息被篡改', 20, cv.height*0.85);
   }
-  draw(); const t=setInterval(()=>{ phase++; draw(); if(phase>3) clearInterval(t); }, 1100);
+  draw(); const t=_si(()=>{ phase++; draw(); if(phase>3) clearInterval(t); }, 1100);
 }
 
 export function animHashFingerprint(cv) {
@@ -526,7 +538,7 @@ export function animHashFingerprint(cv) {
     ctx.fillText('任意长度→固定长度，单向不可逆', 10, cv.height*0.65);
     ctx.fillStyle='#888'; ctx.fillText('为电子文件生成唯一不可篡改的"指纹"', 10, cv.height*0.78);
   }
-  draw(); const t=setInterval(()=>{ phase++; draw(); if(phase>2) clearInterval(t); }, 1200);
+  draw(); const t=_si(()=>{ phase++; draw(); if(phase>2) clearInterval(t); }, 1200);
 }
 
 export function animX509(cv) {
@@ -544,7 +556,7 @@ export function animX509(cv) {
     ctx.fillStyle='#ffc107'; ctx.font=`${Math.floor(cv.height*0.04)}px Arial`;
     ctx.fillText('版本3(当前)通过扩展项支持更复杂信息', 10, cv.height-10);
   }
-  draw(); const t=setInterval(()=>{ step++; draw(); if(step>7) clearInterval(t); }, 700);
+  draw(); const t=_si(()=>{ step++; draw(); if(step>7) clearInterval(t); }, 700);
 }
 
 export function animCertFlow(cv) {
@@ -564,7 +576,7 @@ export function animCertFlow(cv) {
     ctx.fillStyle=step>=6?'#4cd964':'#ffc107'; ctx.font=`bold ${Math.floor(cv.height*0.045)}px Arial`;
     ctx.fillText(step>=6?'✅证书流程完成，建立安全通信':'进行中: '+steps[step], 10, cv.height*0.8);
   }
-  draw(); const t=setInterval(()=>{ step++; draw(); if(step>7) clearInterval(t); }, 900);
+  draw(); const t=_si(()=>{ step++; draw(); if(step>7) clearInterval(t); }, 900);
 }
 
 /* ---------- 项目8 应用场景 ---------- */
@@ -584,7 +596,7 @@ export function animTls(cv) {
     ctx.fillStyle='#888'; ctx.font=`${Math.floor(cv.height*0.035)}px Arial`;
     ctx.fillText('三阶段协同，实现传输机密性与完整性', 10, cv.height-10);
   }
-  draw(); const t=setInterval(()=>{ phase++; draw(); if(phase>3) clearInterval(t); }, 1600);
+  draw(); const t=_si(()=>{ phase++; draw(); if(phase>3) clearInterval(t); }, 1600);
 }
 
 export function animAuth(cv) {
@@ -604,7 +616,7 @@ export function animAuth(cv) {
     ctx.fillStyle='rgba(255,255,255,0.1)'; ctx.fillRect(80,cv.height*0.82,cv.width-100,10);
     ctx.fillStyle='#4cd964'; ctx.fillRect(80,cv.height*0.82,(cv.width-100)*strength,10);
   }
-  draw(); const t=setInterval(()=>{ layer++; draw(); if(layer>3) clearInterval(t); }, 1300);
+  draw(); const t=_si(()=>{ layer++; draw(); if(layer>3) clearInterval(t); }, 1300);
 }
 
 export function animKeyLifecycle(cv) {
@@ -625,7 +637,7 @@ export function animKeyLifecycle(cv) {
     ctx.fillStyle='#888'; ctx.font=`${Math.floor(cv.height*0.035)}px Arial`;
     ctx.fillText('全生命周期管理，保障密钥始终安全', 10, cv.height*0.85);
   }
-  draw(); const t=setInterval(()=>{ step++; draw(); if(step>5) clearInterval(t); }, 1100);
+  draw(); const t=_si(()=>{ step++; draw(); if(step>5) clearInterval(t); }, 1100);
 }
 
 export function animChallenge(cv) {
@@ -644,7 +656,7 @@ export function animChallenge(cv) {
     ctx.fillStyle='#ffc107'; ctx.font=`${Math.floor(cv.height*0.035)}px Arial`;
     ctx.fillText('客户端用私钥生成签名，服务端验签确认身份', 10, cv.height*0.78);
   }
-  draw(); const t=setInterval(()=>{ phase++; draw(); if(phase>6) clearInterval(t); }, 800);
+  draw(); const t=_si(()=>{ phase++; draw(); if(phase>6) clearInterval(t); }, 800);
 }
 
 /* 动画函数映射表 */

@@ -25,7 +25,7 @@ export default {
             <div class="stat-card"><div class="stat-number">20+</div><div class="stat-label">互动动画</div></div>
             <div class="stat-card"><div class="stat-number">50+</div><div class="stat-label">练习习题</div></div>
           </div>
-          <button class="btn-primary" @click="go(1)">开始学习项目1 →</button>
+          <p class="hero-hint">👇 向下滚动，点击项目卡片开始学习</p>
         </div>
         <div class="hero-visual">
           <div class="crypto-visual">

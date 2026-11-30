@@ -3,6 +3,7 @@
 import AnimShow from './AnimShow.js';
 import ExerciseCard from './ExerciseCard.js';
 import { EXPERIMENT_MAP } from './experiments.js';
+import { stopAllAnims } from '../animations.js';
 
 export default {
   name: 'ProjectView',
@@ -21,10 +22,20 @@ export default {
   },
   methods: {
     playAnim(i) { this.showAnim = i; },
-    resetAnim() { this.showAnim = -1; }
+    resetAnim() { this.showAnim = -1; },
+    goHome() { this.$emit('back'); }
+  },
+  beforeUnmount() {
+    // 离开项目页时清理所有动画定时器，保证切换流畅
+    try { stopAllAnims(); } catch (e) {}
   },
   template: `
     <div class="project-page">
+      <div class="project-topbar">
+        <button class="btn-back" @click="goHome">← 返回首页</button>
+        <div class="project-progress">当前：{{ project.num }} {{ project.name }}</div>
+      </div>
+
       <div class="project-header">
         <div class="project-num">{{ project.num }}</div>
         <h2>{{ project.icon }} {{ project.name }}</h2>
@@ -76,6 +87,10 @@ export default {
         <div class="exercise-grid">
           <ExerciseCard v-for="(e, i) in project.exercises" :key="i" :exercise="e" :index="i" />
         </div>
+      </div>
+
+      <div class="project-bottom-nav">
+        <button class="btn-back-bottom" @click="goHome">🏠 返回首页，选择其他项目</button>
       </div>
     </div>
   `
